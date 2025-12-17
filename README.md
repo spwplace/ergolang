@@ -1,3 +1,5 @@
+(imagine you hit your head really hard and nothing quite makes sense anymore before continuing too deep into this one)
+
 # Ergolang
 
 **Programs as Sheaf Sections**
