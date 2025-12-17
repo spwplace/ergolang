@@ -1,0 +1,36 @@
+% topology.ergo - Tag-based overlap demonstration
+%
+% Tags define topology. Overlap = shared tags.
+% When sections with shared tags disagree, we get structured defect.
+
+% Two sections about energy with overlapping tags
+section physics [energy, classical] (rho=0.3) {
+    !c(299792458).
+    !units(si).
+    !planck(6.626e-34).
+}
+
+section quantum [energy, planck] (rho=0.3) {
+    !c(1).
+    !units(natural).
+    !hbar(1).
+}
+
+% A section about something else entirely - no tag overlap with physics
+section biology [life, cells] (rho=0.5) {
+    !cell_count(37e12).
+    !dna_base_pairs(3e9).
+}
+
+% Glue physics and quantum - they share [energy] tag
+% This produces structured defect:
+%   [clash(c(299792458), c(1)), clash(units(si), units(natural))]
+combined <- physics =>> quantum.
+
+% Query the defect - you know WHAT disagrees, not just that something does
+?defect(combined).
+
+% Glue physics and biology - they share no tags
+% This produces no new clashes (different topics)
+life_and_physics <- physics =>> biology.
+?defect(life_and_physics).

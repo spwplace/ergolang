@@ -1,0 +1,38 @@
+% collapse.ergo - Irreversible observation demonstration
+%
+% ~ (explore) is REVERSIBLE - creates choice points, can backtrack
+% ? (observe) is IRREVERSIBLE - cuts backtracking, collapses superposition
+%
+% This resolves the Prolog/thermodynamics conflict:
+% - ~ is quantum (superposition, reversible)
+% - ? is classical (collapsed, irreversible)
+
+section schrodinger [quantum, thought_experiment] (rho=0.5) {
+    % Create a superposition - the cat is both alive and dead
+    ~cat(alive).
+    ~cat(dead).
+}
+
+% First, explore - this is REVERSIBLE
+% Creates choice points but doesn't commit
+X <- ~cat(_).
+% X = choice([alive, dead])
+
+% Now, observe - this is IRREVERSIBLE
+% Once you look, the wave function collapses
+?cat(Y).
+% Y = alive (committed to first choice)
+% Delta now contains: collapsed([alive, dead], alive)
+% You CANNOT backtrack past this observation
+
+% Subsequent queries see the collapsed world
+?cat(Z).
+% Z = alive (not dead - already observed)
+
+% The defect records what was collapsed
+?defect().
+
+% Note: In standard Prolog, you could backtrack and get 'dead'.
+% In ergolang, ? is a cut. The observation is permanent.
+% This models: measurement, learning, conversation -
+% any system where looking changes what you see.

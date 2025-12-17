@@ -1,0 +1,42 @@
+% shatter.ergo - High rigidity failure demonstration
+%
+% Rigidity (rho) controls how sections respond to clashes:
+%   Low rho (< 0.3): fluid - merges succeed, defect accumulates
+%   Medium rho: threshold - some clashes tolerated
+%   High rho (> 0.7): solid - merges FAIL on clash (shatter)
+%
+% This is correct physics: high rigidity = resistance to deformation,
+% not error silencing.
+
+% Mathematical truth: pi is well-defined
+section math [numbers, constants] (rho=0.9) {
+    !pi(3.14159265358979).
+    !e(2.71828182845904).
+    !golden_ratio(1.61803398874989).
+}
+
+% The infamous Indiana Pi Bill of 1897
+% (A bill that nearly legislated pi to be 3.2)
+section indiana [numbers, law, legislation] (rho=0.9) {
+    !pi(3.2).
+    !legal_status(proposed).
+    !year(1897).
+}
+
+% Attempt to glue these sections
+% Both have high rigidity (0.9) and they clash on pi
+% This will SHATTER - the material cannot deform to accommodate the clash
+%
+% Expected: throws shatter([clash(pi(3.14159265358979), pi(3.2))])
+
+combined <- math =>> indiana.
+
+% This line never executes - we shattered above
+?defect(combined).
+
+% If you want to merge incompatible facts, lower the rigidity:
+%
+% section flexible_math [numbers] (rho=0.2) { !pi(3.14159). }
+% section flexible_indiana [numbers] (rho=0.2) { !pi(3.2). }
+% combined <- flexible_math =>> flexible_indiana.
+% % This succeeds, but Delta = [clash(pi(3.14159), pi(3.2))]
